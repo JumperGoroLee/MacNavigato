@@ -1,0 +1,6 @@
+# Fin de ligne LF imposé pour les scripts macOS, patches et données PEM/JSON.
+* text=auto eol=lf
+*.sh text eol=lf
+*.patch text eol=lf
+*.pem text eol=lf
+*.json text eol=lf
