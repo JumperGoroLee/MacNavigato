@@ -1,0 +1,43 @@
+name: Actualisation des données de sécurité
+
+on:
+  schedule:
+    - cron: '17 4 * * *'   # quotidien 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dépendances Python
+        run: pip install -r requirements.txt
+
+      - name: Régénérer racines + liste CT depuis les sources officielles
+        run: |
+          python scripts/update_security_data.py
+          python scripts/verify_security_data.py
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Ouvrir une PR si les données ont changé
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: 'security: actualiser Chrome Root Store et liste CT'
+          branch: automation/security-data
+          title: 'Actualisation des données de sécurité (racines / CT)'
+          body: |
+            Mise à jour automatique générée par `.github/workflows/security-data.yml`.
+            Sources : Chrome Root Store + https://www.gstatic.com/ct/log_list/v3/log_list.json
+            Vérifié par `scripts/verify_security_data.py` et `tests/`.
+          labels: security, automation

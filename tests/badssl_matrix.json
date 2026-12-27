@@ -1,0 +1,33 @@
+{
+  "description": "Matrice de validation TLS/SSL à exécuter sur une VM macOS 10.11.6 réelle",
+  "target": "MacNavigato (Chrome Root Store embarqué + BoringSSL)",
+  "expected_pass": [
+    { "url": "https://letsencrypt.org/", "check": "ISRG Root X1/X2 reconnu sans Keychain modifié" },
+    { "url": "https://www.google.com/", "check": "Google Trust Services + TLS 1.3" },
+    { "url": "https://github.com/", "check": "DigiCert /chaîne moderne + HSTS" },
+    { "url": "https://aws.amazon.com/", "check": "Amazon Trust Services" },
+    { "url": "https://www.cloudflare.com/", "check": "Chaîne Cloudflare + SCT CT" },
+    { "url": "https://badssl.com/", "check": "Référence positive" },
+    { "url": "https://valid.rsa4.badssl.com/", "check": "RSA 4096 accepté" },
+    { "url": "https://ecc256.badssl.com/", "check": "ECDSA P-256 accepté" },
+    { "url": "https://tls-v1-2.badssl.com:1012/", "check": "TLS 1.2 négocié" },
+    { "url": "https://tls-v1-3.badssl.com:1013/", "check": "TLS 1.3 négocié via BoringSSL" },
+    { "url": "https://client.badssl.com/", "check": "mTLS avec certificat client importé dans le Keychain" }
+  ],
+  "expected_fail": [
+    { "url": "https://expired.badssl.com/", "error": "NET::ERR_CERT_DATE_INVALID" },
+    { "url": "https://wrong.host.badssl.com/", "error": "NET::ERR_CERT_COMMON_NAME_INVALID" },
+    { "url": "https://self-signed.badssl.com/", "error": "NET::ERR_CERT_AUTHORITY_INVALID" },
+    { "url": "https://untrusted-root.badssl.com/", "error": "NET::ERR_CERT_AUTHORITY_INVALID" },
+    { "url": "https://sha1-intermediate.badssl.com/", "error": "NET::ERR_CERT_WEAK_SIGNATURE_ALGORITHM" },
+    { "url": "https://rc4.badssl.com/", "error": "NET::ERR_SSL_OBSOLETE_CIPHER" },
+    { "url": "https://tls-v1-0.badssl.com:1010/", "error": "NET::ERR_SSL_VERSION_OR_CIPHER_MISMATCH" },
+    { "url": "https://revoked.badssl.com/", "error": "NET::ERR_CERT_REVOKED" }
+  ],
+  "runtime_checks": [
+    "chrome://net-internals/#events : vérifier SCT et négociation TLS 1.3",
+    "Mise à jour signée du bundle de racines puis redémarrage",
+    "Rollback : corrompre update-payload.bin et vérifier que l'ancien magasin reste actif",
+    "Installation / désinstallation du .pkg via installer -pkg ... -target /"
+  ]
+}

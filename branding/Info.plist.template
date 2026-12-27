@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>
+  <string>MacNavigato</string>
+  <key>CFBundleDisplayName</key>
+  <string>MacNavigato</string>
+  <key>CFBundleIdentifier</key>
+  <string>org.macnavigato.browser</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.1.0</string>
+  <key>CFBundleVersion</key>
+  <string>0.1.0</string>
+  <key>CFBundleExecutable</key>
+  <string>MacNavigato</string>
+  <key>CFBundleIconFile</key>
+  <string>MacNavigato.icns</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>10.11</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.browsers</string>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>HTML Document</string>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>LSItemContentTypes</key>
+      <array><string>public.html</string></array>
+    </dict>
+  </array>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <!-- La politique TLS est gérée par BoringSSL et le Chrome Certificate Verifier -->
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+  </dict>
+  <key>MacNavigatoSecurityDataRevision</key>
+  <string>voir data/security/manifest.json</string>
+</dict>
+</plist>

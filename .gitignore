@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Build Chromium / GN / Ninja
+/out/
+/build-mac/
+.chromium-gclient/
+.gclient_entries
+*.ninja_log
+args.gn.local
+
+# Artefacts de release (générés sur hôte macOS, publiés sur GitHub Releases)
+/dist/
+*.pkg
+*.dmg
+*.icns
+*.app/
+*.sha256
+release-manifest.json
+update-payload.bin
+
+# Secrets (JAMAIS versionnés)
+*.pem.key
+*.priv
+.env
+.env.*
+update_signing_key.pem
+developer_id_installer.p12
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+
+# Site généré
+site/_site/

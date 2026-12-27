@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacNavigato — Navigateur Chromium pour macOS 10.11.6 et inférieurs</title>
+  <meta name="description" content="MacNavigato : navigateur basé sur Chromium, packagé en .pkg pour macOS 10.11.6 El Capitan et inférieurs, avec Chrome Root Store et certificats TLS mis à jour.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" alt=""> MacNavigato</a>
+    <nav>
+      <a href="download.html">Télécharger</a>
+      <a href="https://github.com/molo2004/MacNavigato/blob/main/docs/certificats.md">Certificats</a>
+      <a href="https://github.com/molo2004/MacNavigato/blob/main/docs/build.md">Compiler</a>
+      <a href="https://github.com/molo2004/MacNavigato">Dépôt GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <img class="logo" src="assets/icon.svg" alt="Icône MacNavigato">
+    <h1>MacNavigato</h1>
+    <p class="lead">Un navigateur basé sur Chromium pour les Macs que le système a laissés derrière : <strong>macOS 10.11.6 El Capitan et inférieurs</strong>, avec des certificats de sécurité réellement à jour.</p>
+    <div class="pill-row">
+      <span class="pill gold">macOS 10.11.6 · 10.10 · 10.9</span>
+      <span class="pill">x86_64</span>
+      <span class="pill">Installeur .pkg signé</span>
+      <span class="pill">Chrome Root Store</span>
+      <span class="pill">TLS 1.3 / CT / CRLSet</span>
+    </div>
+    <div class="hero-actions">
+      <a id="hero-download" class="btn btn-primary" href="download.html">Télécharger le .pkg</a>
+      <a class="btn btn-secondary" href="download.html">Vérifier ma compatibilité</a>
+    </div>
+    <p id="release-note" class="release-note">Chargement de la dernière release…</p>
+  </div>
+</section>
+
+<main>
+  <div class="status-bar">
+    <div class="status-item"><span>Magasin de racines</span><span id="status-crs">…</span></div>
+    <div class="status-item"><span>Liste CT</span><span id="status-ct">…</span></div>
+    <div class="status-item"><span>Rafraîchi le</span><span id="status-date">…</span></div>
+    <div class="status-item"><span>Empreinte manifeste</span><span id="status-manifest">…</span></div>
+    <div><span class="dot"></span><strong>Données vérifiées</strong></div>
+  </div>
+
+  <h2 class="section-title">Pourquoi MacNavigato ?</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon-badge">🔒</div>
+      <h3>Racines enfin à jour</h3>
+      <p>Le Keychain d’El Capitan est figé depuis 2015 : ISRG Root X1/X2 (Let’s Encrypt) et les CAs récentes y manquent. MacNavigato embarque le <strong>Chrome Root Store</strong> vérifié, sans toucher aux réglages système.</p>
+    </div>
+    <div class="card">
+      <div class="icon-badge">⚡</div>
+      <h3>TLS moderne via BoringSSL</h3>
+      <p>TLS 1.2 / 1.3, X25519, AES-GCM, ChaCha20-Poly1305, Certificate Transparency (SCT), CRLSet et HSTS — indépendamment des limites de <code>Security.framework</code> sur 10.11.</p>
+    </div>
+    <div class="card">
+      <div class="icon-badge">🧭</div>
+      <h3>Pensé pour les Macs legacy</h3>
+      <p>Basé sur un fork Chromium maintenu pour 10.7–10.14, compilé avec une cible <code>mac_deployment_target=10.11</code>, livré en <code>.pkg</code> signé avec contrôle de version macOS.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Mises à jour de sécurité signées</h2>
+  <div class="card">
+    <h3>Un magasin de racines qui ne vieillit pas</h3>
+    <ul>
+      <li>CI quotidienne : régénération depuis le Chrome Root Store officiel et la liste CT v3, avec vérification croisée des empreintes SHA-256.</li>
+      <li>Signature <strong>Ed25519</strong> vérifiée dans le navigateur par BoringSSL (<code>EVP_DigestVerify</code>).</li>
+      <li>Écriture atomique avec <strong>rollback</strong> vers le magasin embarqué en cas de fichier corrompu.</li>
+      <li>Les certificats de votre Trousseau d’accès (entreprise / mTLS) restent pris en charge.</li>
+    </ul>
+    <p style="margin-top:14px"><a href="https://github.com/molo2004/MacNavigato/blob/main/docs/certificats.md">Lire l’architecture complète →</a></p>
+  </div>
+
+  <h2 class="section-title">Démarrer</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Installer</h3>
+      <p>Téléchargez le <code>.pkg</code>, vérifiez sa somme SHA-256 puis lancez l’installateur (dossier <code>/Applications</code>).</p>
+      <p><a href="download.html">Page de téléchargement →</a></p>
+    </div>
+    <div class="card">
+      <h3>2. Corriger Safari (optionnel)</h3>
+      <p>MacNavigato est autonome. Pour les autres applications du système, un script optionnel installe les racines récentes dans le Keychain avec sauvegarde et désinstallation.</p>
+      <p><a href="https://github.com/molo2004/MacNavigato/blob/main/scripts/install_roots_10_11.sh">Voir le script →</a></p>
+    </div>
+    <div class="card">
+      <h3>3. Compiler soi-même</h3>
+      <p>Guide complet pour macOS 10.15/11 + Xcode 12.4 : bootstrap du fork legacy, build GN/Ninja, signature et packaging.</p>
+      <p><a href="https://github.com/molo2004/MacNavigato/blob/main/docs/build.md">Guide de build →</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><strong>MacNavigato</strong> · projet open source sous licence BSD-3-Clause · composants tiers : Chromium, BoringSSL, Chrome Root Store</p>
+  <p><a href="https://github.com/molo2004/MacNavigato">Dépôt</a> ·
+     <a href="https://github.com/molo2004/MacNavigato/blob/main/docs/faq.md">FAQ</a> ·
+     <a href="https://github.com/molo2004/MacNavigato/blob/main/docs/feuille-de-route.md">Feuille de route</a> ·
+     <a href="https://github.com/molo2004/MacNavigato/security/advisories">Signaler une faille</a></p>
+</footer>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

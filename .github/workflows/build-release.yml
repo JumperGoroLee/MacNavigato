@@ -1,0 +1,107 @@
+name: Build & Release .pkg
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag de release (ex: v0.2.0)'
+        required: true
+        default: 'v0.2.0'
+
+permissions:
+  contents: write
+
+# Nécessite un self-hosted runner macOS 11 + Xcode 12.4 + depot_tools
+# (étiquettes : self-hosted, macOS, legacy). Voir docs/publier.md.
+jobs:
+  build:
+    runs-on: [self-hosted, macOS, legacy]
+    env:
+      MACNAVIGATO_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dépendances Python
+        run: pip install -r requirements.txt
+
+      - name: Préparer la clé de signature des données (secret)
+        env:
+          SIGNING_KEY_PEM: ${{ secrets.MACNAVIGATO_UPDATE_SIGNING_KEY }}
+        run: |
+          test -n "$SIGNING_KEY_PEM" || { echo "Secret MACNAVIGATO_UPDATE_SIGNING_KEY manquant"; exit 1; }
+          printf '%s\n' "$SIGNING_KEY_PEM" > "$RUNNER_TEMP/update_signing_key.pem"
+          chmod 600 "$RUNNER_TEMP/update_signing_key.pem"
+          # Dériver la clé publique puis exporter l'en-tête compilé dans le navigateur
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from cryptography.hazmat.primitives import serialization
+          key = serialization.load_pem_private_key(
+              Path(os.environ["RUNNER_TEMP"], "update_signing_key.pem").read_bytes(), None)
+          pub = Path(os.environ["RUNNER_TEMP"], "update_signing_key.pub")
+          pub.write_bytes(key.public_key().public_bytes(
+              serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+          PY
+          python scripts/sign_update.py --export-public-key "$RUNNER_TEMP/update_signing_key.pub" \
+            --header src/updater/signing_public_key.h
+          echo "MACNAVIGATO_SIGNING_KEY=$RUNNER_TEMP/update_signing_key.pem" >> "$GITHUB_ENV"
+
+      - name: Actualiser et signer les données de sécurité
+        run: |
+          python scripts/update_security_data.py --key "$MACNAVIGATO_SIGNING_KEY"
+          python scripts/verify_security_data.py --public-key "$RUNNER_TEMP/update_signing_key.pub" --require-signature
+          python -m unittest discover -s tests -v
+
+      - name: Importer les certificats Developer ID (trousseaux temporaires)
+        env:
+          APP_P12_B64: ${{ secrets.MACNAVIGATO_APP_P12 }}
+          APP_P12_PASS: ${{ secrets.MACNAVIGATO_APP_P12_PASSWORD }}
+          INSTALLER_P12_B64: ${{ secrets.MACNAVIGATO_INSTALLER_P12 }}
+          INSTALLER_P12_PASS: ${{ secrets.MACNAVIGATO_INSTALLER_P12_PASSWORD }}
+        run: |
+          KEYCHAIN_PASS="macnavigato-ci-$(date +%s)"
+          echo "$APP_P12_B64" | base64 -D > "$RUNNER_TEMP/app.p12"
+          echo "$INSTALLER_P12_B64" | base64 -D > "$RUNNER_TEMP/installer.p12"
+          security create-keychain -p "$KEYCHAIN_PASS" "$RUNNER_TEMP/build.keychain"
+          security default-keychain -s "$RUNNER_TEMP/build.keychain"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$RUNNER_TEMP/build.keychain"
+          security import "$RUNNER_TEMP/app.p12" -k "$RUNNER_TEMP/build.keychain" -P "$APP_P12_PASS" -T /usr/bin/codesign
+          security import "$RUNNER_TEMP/installer.p12" -k "$RUNNER_TEMP/build.keychain" -P "$INSTALLER_P12_PASS" -T /usr/bin/productsign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASS" "$RUNNER_TEMP/build.keychain"
+          echo "MACNAVIGATO_APP_IDENTITY=Developer ID Application: VOTRE NOM (TEAMID)" >> "$GITHUB_ENV"
+          echo "MACNAVIGATO_INSTALLER_IDENTITY=Developer ID Installer: VOTRE NOM (TEAMID)" >> "$GITHUB_ENV"
+
+      - name: Bootstrap / Build / Package / Verify
+        run: |
+          ./scripts/bootstrap.sh
+          ./scripts/build.sh
+          python3 branding/generate_icns.py || true
+          ./scripts/package.sh --app-sign "$MACNAVIGATO_APP_IDENTITY" --sign "$MACNAVIGATO_INSTALLER_IDENTITY"
+          ./scripts/verify.sh
+
+      - name: Préparer artefacts de release
+        run: |
+          python scripts/make_release.py \
+            --pkg "dist/MacNavigato-${MACNAVIGATO_VERSION#v}.pkg" \
+            --tag "$MACNAVIGATO_VERSION" \
+            --key "$MACNAVIGATO_SIGNING_KEY" \
+            --update-payload
+
+      - name: Publier sur GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$MACNAVIGATO_VERSION" >/dev/null 2>&1; then
+            gh release upload "$MACNAVIGATO_VERSION" dist/* --clobber
+          else
+            gh release create "$MACNAVIGATO_VERSION" dist/* \
+              --target "$GITHUB_SHA" \
+              --title "MacNavigato $MACNAVIGATO_VERSION" \
+              --notes "Build pour macOS 10.11.6 et inférieurs — racines Chrome Root Store actualisées et signées."
+          fi

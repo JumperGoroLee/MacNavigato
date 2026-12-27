@@ -1,0 +1,23 @@
+# Composant MacNavigato — chargement du magasin de racines + vérification Ed25519.
+# À intégrer dans le checkout Chromium (voir scripts/bootstrap.sh).
+
+source_set("macnavigato_updater") {
+  sources = [
+    "root_store_loader.cc",
+    "root_store_loader.h",
+    "signature_verifier.cc",
+    "signature_verifier.h",
+    "signing_public_key.h",
+  ]
+
+  deps = [
+    "//base",
+    "//crypto",
+    "//third_party/boringssl",
+  ]
+
+  frameworks = [
+    "CoreFoundation.framework",
+    "Security.framework",
+  ]
+}

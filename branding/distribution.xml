@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+  <title>MacNavigato</title>
+  <organization>org.macnavigato.browser</organization>
+  <domains enable_localSystem="true"/>
+  <options customize="never" require-scripts="false" rootOnly="false"/>
+
+  <welcome file="welcome.html" mime-type="text/html"/>
+  <conclusion file="conclusion.html" mime-type="text/html"/>
+
+  <!-- Plage legacy : 10.9 à 10.14. Ajuster ici si vous ciblez aussi 10.7/10.8 -->
+  <volume-check eval-script="volumeCheck"/>
+  <installation-check script="installCheck"/>
+
+  <choices-outline>
+    <line choice="MacNavigato"/>
+  </choices-outline>
+  <choice id="MacNavigato" title="MacNavigato" visible="false">
+    <pkg-ref id="org.macnavigato.browser"/>
+  </choice>
+  <pkg-ref id="org.macnavigato.browser" version="0.1.0" onConclusion="none">MacNavigato-unsigned.pkg</pkg-ref>
+
+  <script>
+    function installCheck() {
+      if (system.version.ProductVersion &lt; "10.9.0") {
+        my.result.title = "macOS trop ancien";
+        my.result.message = "MacNavigato nécessite au minimum OS X 10.9 Mavericks (cible principale : 10.11.6 El Capitan).";
+        my.result.type = "Fatal";
+        return false;
+      }
+      if (system.version.ProductVersion &gt;= "10.15.0") {
+        my.result.title = "macOS trop récent pour cette édition";
+        my.result.message = "Cette édition est réservée aux Macs legacy (10.9–10.14). Sur macOS 10.15+, utilisez le Chrome officiel.";
+        my.result.type = "Fatal";
+        return false;
+      }
+      return true;
+    }
+    function volumeCheck() {
+      return true;
+    }
+  </script>
+</installer-gui-script>

@@ -1,0 +1,19 @@
+#!/bin/bash
+# Vérifications avant installation de MacNavigato.
+set -e
+OS="$(sw_vers -productVersion)"
+MAJOR="$(echo "$OS" | cut -d. -f2)"
+if [ "$MAJOR" -lt 9 ] || [ "$MAJOR" -gt 14 ]; then
+  echo "MacNavigato : version macOS $OS non prise en charge (10.9 à 10.14)." >&2
+  exit 1
+fi
+if [ "$(uname -m)" != "x86_64" ]; then
+  echo "MacNavigato : architecture $(uname -m) non prise en charge (x86_64 requis)." >&2
+  exit 1
+fi
+# Fermeture propre d'une éventuelle version déjà lancée
+if pgrep -x "MacNavigato" >/dev/null 2>&1; then
+  osascript -e 'tell application "MacNavigato" to quit' >/dev/null 2>&1 || killall "MacNavigato" || true
+  sleep 1
+fi
+exit 0

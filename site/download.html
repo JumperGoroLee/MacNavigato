@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Télécharger MacNavigato — .pkg pour macOS 10.11.6 et inférieurs</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" alt=""> MacNavigato</a>
+    <nav>
+      <a href="download.html">Télécharger</a>
+      <a href="https://github.com/molo2004/MacNavigato/blob/main/docs/certificats.md">Certificats</a>
+      <a href="https://github.com/molo2004/MacNavigato/blob/main/docs/build.md">Compiler</a>
+      <a href="https://github.com/molo2004/MacNavigato">Dépôt GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main style="margin-top:40px">
+  <h1 style="color:var(--navy);margin-bottom:6px">Télécharger MacNavigato</h1>
+  <p style="color:var(--muted);margin-top:0">Installeur <code>.pkg</code> signé · architecture x86_64 · macOS 10.9 – 10.14 (cible principale 10.11.6)</p>
+
+  <div class="card">
+    <h2>Vérification de compatibilité</h2>
+    <div id="compat-verdict" class="verdict warn">Détection de votre système…</div>
+    <p style="font-size:.9rem">Système détecté : <code id="detected-os">—</code> · Configuration requise : OS X 10.9 minimum, cible testée 10.11.6 (15G22010).</p>
+  </div>
+
+  <h2 class="section-title" style="margin-top:32px">Dernière release</h2>
+  <div class="card">
+    <table>
+      <tbody>
+        <tr><th>Version</th><td id="release-version">Chargement…</td></tr>
+        <tr><th>Publication</th><td id="release-date">—</td></tr>
+        <tr><th>Taille</th><td id="release-size">—</td></tr>
+        <tr><th>SHA-256</th><td><div class="checksum"><code id="release-sha256">—</code><button id="copy-sha" class="btn btn-outline btn-copy" type="button">Copier</button></div></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:22px">
+      <a id="download-primary" class="btn btn-primary" href="https://github.com/molo2004/MacNavigato/releases" aria-disabled="true">Voir les Releases GitHub</a>
+    </p>
+    <p style="font-size:.88rem;color:var(--muted)">Vérification manuelle après téléchargement : <code>shasum -a 256 MacNavigato-*.pkg</code> puis <code>pkgutil --check-signature MacNavigato-*.pkg</code>.</p>
+  </div>
+
+  <h2 class="section-title">Installation</h2>
+  <div class="card">
+    <ol>
+      <li>Téléchargez le <code>.pkg</code> et comparez sa somme SHA-256 avec celle affichée ci-dessus.</li>
+      <li>Double-cliquez sur le paquet : l’installateur vérifie automatiquement la version de macOS et installe l’application dans <code>/Applications</code>.</li>
+      <li>Ouvrez <code>MacNavigato.app</code> : le magasin de racines embarqué est chargé et sa signature vérifiée au démarrage.</li>
+    </ol>
+    <p>Désinstallation : supprimez <code>/Applications/MacNavigato.app</code> (aucun service ni démon résiduel).</p>
+  </div>
+
+  <h2 class="section-title">État des données de sécurité</h2>
+  <div class="status-bar">
+    <div class="status-item"><span>Chrome Root Store</span><span id="status-crs">…</span></div>
+    <div class="status-item"><span>Liste CT</span><span id="status-ct">…</span></div>
+    <div class="status-item"><span>Rafraîchi le</span><span id="status-date">…</span></div>
+    <div class="status-item"><span>Manifeste</span><span id="status-manifest">…</span></div>
+  </div>
+  <p style="margin-top:14px"><a href="https://github.com/molo2004/MacNavigato/blob/main/CHANGELOG.md">Journal des versions →</a></p>
+</main>
+
+<footer>
+  <p><strong>MacNavigato</strong> · <a href="index.html">Accueil</a> · <a href="https://github.com/molo2004/MacNavigato">Dépôt GitHub</a> · <a href="https://github.com/molo2004/MacNavigato/blob/main/docs/faq.md">FAQ</a></p>
+</footer>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

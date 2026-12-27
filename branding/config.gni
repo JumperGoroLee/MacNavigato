@@ -1,0 +1,13 @@
+# Identité MacNavigato — à recopier dans le checkout Chromium lors du bootstrap.
+# Voir scripts/bootstrap.sh et scripts/build.sh.
+
+declare_args() {
+  chromium_branding = "MacNavigato"
+  macnavigato_bundle_id = "org.macnavigato.browser"
+  macnavigato_version = "0.1.0"
+  mac_deployment_target = "10.11"
+  # Le magasin de racines embarqué est rafraîchi par scripts/update_security_data.py
+  macnavigato_use_bundled_root_store = true
+  # Vérificateur : "chrome_verifier" (backport M108+) ou "anchor_injection" (repli 10.11)
+  macnavigato_cert_verifier = "anchor_injection"
+}

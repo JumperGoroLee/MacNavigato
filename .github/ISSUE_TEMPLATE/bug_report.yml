@@ -1,0 +1,42 @@
+name: Signaler un problème
+description: Erreur d'installation, de certificat ou de compatibilité macOS legacy
+labels: [bug]
+body:
+  - type: input
+    id: macos
+    attributes:
+      label: Version macOS
+      placeholder: "10.11.6 (15G22010)"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version MacNavigato
+      placeholder: "v0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: root_revision
+    attributes:
+      label: Révision du magasin de racines
+      description: Voir site/data-status.json ou data/security/manifest.json
+      placeholder: "Chrome Root Store v46"
+  - type: textarea
+    id: url
+    attributes:
+      label: URL ou site concerné
+      placeholder: "https://letsencrypt.org/"
+  - type: textarea
+    id: error
+    attributes:
+      label: Message d'erreur / extrait chrome://net-internals
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes de reproduction
+    validations:
+      required: true

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Finalisation de l'installation de MacNavigato.
+set -e
+APP="/Applications/MacNavigato.app"
+chown -R root:wheel "$APP"
+chmod -R u+rwX,go+rX,go-w "$APP"
+# Enregistrement de la révision du magasin de racines pour le support
+REV="$(defaults read /Library/Preferences/org.macnavigato.browser SecurityRevision 2>/dev/null || echo inconnue)"
+echo "MacNavigato installé (révision des racines : $REV)"
+exit 0
