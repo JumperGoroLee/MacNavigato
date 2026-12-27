@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remplace le pseudo GitHub par défaut (monpseudo) dans tout le dépôt.
+"""Remplace le pseudo GitHub par défaut (JumperGoroLee) dans tout le dépôt.
 
 Usage : python scripts/set_owner.py <votre-pseudo-github>
 """
@@ -10,7 +10,7 @@ import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OWNER = "monpseudo"
+DEFAULT_OWNER = "JumperGoroLee"
 EXTS = {".js", ".html", ".md", ".py", ".yml", ".json", ".xml", ".css"}
 
 
