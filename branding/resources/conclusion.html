@@ -1,11 +1,62 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Installation terminée — MacNavigato</title>
-<style>body{font-family:-apple-system,"Helvetica Neue",sans-serif;color:#1c2b44;margin:24px;line-height:1.55}
-h1{color:#17458e;font-size:22px}</style>
+<html lang="fr" dir="ltr"><head><meta charset="utf-8"><title>Installation terminée — MacNavigato</title>
+<style>
+body{font-family:-apple-system,"Helvetica Neue",Tahoma,sans-serif;color:#1c2b44;margin:24px;line-height:1.55}
+h1{color:#17458e;font-size:22px}code{background:#eef3fa;padding:2px 5px;border-radius:4px}
+.lang{display:flex;gap:6px;margin-bottom:18px}
+.lang button{background:#eef3fa;border:1px solid #c9daf3;border-radius:6px;padding:4px 10px;cursor:pointer;color:#17458e;font-weight:600}
+.lang button.active{background:#17458e;color:#fff}
+[data-block]{display:none}[data-block].show{display:block}
+</style>
 </head><body>
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="fr">Français</button>
+  <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="ar">العربية</button>
+</div>
+
+<div data-block="fr" class="show">
 <h1>MacNavigato est installé</h1>
 <p>Ouvrez <strong>/Applications/MacNavigato.app</strong>. Au premier lancement, le navigateur charge
 le magasin de racines embarqué et vérifie sa signature.</p>
 <p>En cas d’erreur de certificat, consultez <code>chrome://net-internals/#events</code> et la
 révision des données de sécurité dans le site officiel du projet.</p>
+</div>
+
+<div data-block="en">
+<h1>MacNavigato is installed</h1>
+<p>Open <strong>/Applications/MacNavigato.app</strong>. On first launch, the browser loads the
+bundled root store and verifies its signature.</p>
+<p>If you see a certificate error, check <code>chrome://net-internals/#events</code> and the
+security data revision on the project's official website.</p>
+</div>
+
+<div data-block="ar" dir="rtl">
+<h1>تم تثبيت MacNavigato</h1>
+<p>افتح <strong>/Applications/MacNavigato.app</strong>. عند التشغيل الأول، يحمّل المتصفح
+مخزن الجذور المضمّن ويتحقق من توقيعه.</p>
+<p>عند ظهور خطأ في الشهادة، راجع <code>chrome://net-internals/#events</code> وإصدار بيانات
+الأمان في الموقع الرسمي للمشروع.</p>
+</div>
+
+<script>
+(function(){
+  var dict = {fr:'fr',en:'en',ar:'ar'};
+  var lang = 'fr';
+  try { var n = (navigator.language||'fr').slice(0,2); if (dict[n]) lang = n; } catch(e){}
+  function set(l){
+    if(!dict[l]) l='fr';
+    lang=l;
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    var bs=document.querySelectorAll('[data-block]'), i;
+    for(i=0;i<bs.length;i++) bs[i].className=(bs[i].getAttribute('data-block')===l)?'show':'';
+    var bt=document.querySelectorAll('.lang button');
+    for(i=0;i<bt.length;i++) bt[i].className=(bt[i].getAttribute('data-lang')===l)?'active':'';
+  }
+  var buttons=document.querySelectorAll('.lang button');
+  for(var i=0;i<buttons.length;i++) buttons[i].addEventListener('click',function(){set(this.getAttribute('data-lang'));});
+  set(lang);
+})();
+</script>
 </body></html>

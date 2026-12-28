@@ -1,8 +1,22 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Bienvenue — MacNavigato</title>
-<style>body{font-family:-apple-system,"Helvetica Neue",sans-serif;color:#1c2b44;margin:24px;line-height:1.55}
-h1{color:#17458e;font-size:22px}code{background:#eef3fa;padding:2px 5px;border-radius:4px}</style>
+<html lang="fr" dir="ltr"><head><meta charset="utf-8"><title>Bienvenue — MacNavigato</title>
+<style>
+body{font-family:-apple-system,"Helvetica Neue",Tahoma,sans-serif;color:#1c2b44;margin:24px;line-height:1.55}
+h1{color:#17458e;font-size:22px}code{background:#eef3fa;padding:2px 5px;border-radius:4px}
+.lang{display:flex;gap:6px;margin-bottom:18px}
+.lang button{background:#eef3fa;border:1px solid #c9daf3;border-radius:6px;padding:4px 10px;cursor:pointer;color:#17458e;font-weight:600}
+.lang button.active{background:#17458e;color:#fff}
+[data-block]{display:none}[data-block].show{display:block}
+[dir="rtl"] ul{padding-left:0;padding-right:20px}[dir="rtl"] td{text-align:right}
+</style>
 </head><body>
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="fr">Français</button>
+  <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="ar">العربية</button>
+</div>
+
+<div data-block="fr" class="show">
 <h1>Bienvenue dans MacNavigato</h1>
 <p>Un navigateur basé sur Chromium, conçu pour <strong>macOS 10.11.6 El Capitan et inférieurs</strong>,
 avec un magasin de certificats racines actualisé indépendamment de votre système.</p>
@@ -13,4 +27,52 @@ avec un magasin de certificats racines actualisé indépendamment de votre syst�
 </ul>
 <p>Cette installation ne modifie pas les réglages de confiance du système. Pour corriger aussi Safari,
 un script optionnel est fourni dans le dépôt (<code>scripts/install_roots_10_11.sh</code>).</p>
+</div>
+
+<div data-block="en">
+<h1>Welcome to MacNavigato</h1>
+<p>A Chromium-based browser designed for <strong>macOS 10.11.6 El Capitan and earlier</strong>,
+with an up-to-date root certificate store independent of your system trust settings.</p>
+<ul>
+  <li>Modern TLS validation via BoringSSL (TLS 1.2/1.3, Certificate Transparency, CRLSet).</li>
+  <li>Bundled recent roots (Chrome Root Store), refreshed through signed updates.</li>
+  <li>Certificates in your Keychain (enterprise / mTLS) remain supported.</li>
+</ul>
+<p>This installation does not change system trust settings. To fix Safari as well, an
+optional script is provided in the repository (<code>scripts/install_roots_10_11.sh</code>).</p>
+</div>
+
+<div data-block="ar" dir="rtl">
+<h1>مرحباً بك في MacNavigato</h1>
+<p>متصفح مبني على Chromium مصمّم لـ <strong>macOS 10.11.6 El Capitan وما دونها</strong>،
+مع مخزن جذور شهادات محدّث مستقل عن إعدادات الثقة في النظام.</p>
+<ul>
+  <li>تحقق TLS حديث عبر BoringSSL (TLS 1.2/1.3، Certificate Transparency، CRLSet).</li>
+  <li>جذور شهادات حديثة مضمّنة (Chrome Root Store)، تُحدَّث عبر حزم موقّعة.</li>
+  <li>تبقى الشهادات المضافة إلى Keychain (الشركات / mTLS) مدعومة.</li>
+</ul>
+<p>لا يغيّر هذا التثبيت إعدادات الثقة في النظام. لإصلاح Safari أيضاً، يتوفر سكربت اختياري
+في المستودع (<code>scripts/install_roots_10_11.sh</code>).</p>
+</div>
+
+<script>
+(function(){
+  var dict = {fr:'fr',en:'en',ar:'ar'};
+  var lang = 'fr';
+  try { var n = (navigator.language||'fr').slice(0,2); if (dict[n]) lang = n; } catch(e){}
+  function set(l){
+    if(!dict[l]) l='fr';
+    lang=l;
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+    var bs=document.querySelectorAll('[data-block]'), i;
+    for(i=0;i<bs.length;i++) bs[i].className=(bs[i].getAttribute('data-block')===l)?'show':'';
+    var bt=document.querySelectorAll('.lang button');
+    for(i=0;i<bt.length;i++) bt[i].className=(bt[i].getAttribute('data-lang')===l)?'active':'';
+  }
+  var buttons=document.querySelectorAll('.lang button');
+  for(var i=0;i<buttons.length;i++) buttons[i].addEventListener('click',function(){set(this.getAttribute('data-lang'));});
+  set(lang);
+})();
+</script>
 </body></html>

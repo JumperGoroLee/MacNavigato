@@ -1,5 +1,7 @@
 # MacNavigato
 
+[🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md) · [🇸🇦 العربية](README.ar.md)
+
 > MacNavigato is a Chromium-based browser shipped as a signed .pkg for macOS 10.11.6 El Capitan and earlier.
 > It bundles the Chrome Root Store and Certificate Transparency log list, verified and refreshed through signed updates, replacing the frozen system trust store while preserving user and enterprise Keychain certificates.
 
@@ -24,7 +26,7 @@ Chromium a officiellement abandonné 10.11/10.12 à partir de **M104**. MacNavig
 
 👉 **https://JumperGoroLee.github.io/MacNavigato/** (ou le site configuré dans `site/config.js`)
 
-Le site GitHub Pages récupère automatiquement le dernier `.pkg` depuis **GitHub Releases**, affiche sa somme SHA-256 et propose un test de compatibilité avec votre version de macOS.
+Le site GitHub Pages récupère automatiquement le dernier `.pkg` depuis **GitHub Releases**, affiche sa somme SHA-256 et propose un test de compatibilité avec votre version de macOS (FR / EN / عربي).
 
 Pour publier une release : `python scripts/make_release.py --pkg dist/MacNavigato-1.0.0.pkg --tag v1.0.0` puis `gh release create ...` (ou le workflow `.github/workflows/build-release.yml`).
 
@@ -52,15 +54,15 @@ python -m unittest discover -s tests -v
 
 | Dossier | Rôle |
 |---|---|
-| `branding/` | Identité MacNavigato : `config.gni`, `Info.plist`, entitlements, icône SVG + générateur `.icns` |
+| `branding/` | Identité MacNavigato : `config.gni`, `Info.plist`, entitlements, icône SVG + générateur `.icns`, écrans d'installation trilingues |
 | `scripts/` | Bootstrap, build GN/Ninja, génération des données de sécurité, signature, packaging `.pkg`, release |
 | `patches/` | Correctifs d'intégration Chromium (vérificateur macOS, backport Chrome Root Store) |
 | `src/updater/` | Implémentation de référence C++ : chargement des ancres + vérification de signature BoringSSL |
 | `data/security/` | **Données réelles** : `roots.pem`, `roots.json`, `ct_log_list.json`, `manifest.json` signé |
 | `tests/` | Tests unitaires Python + matrice de validation `badssl.com` |
 | `.github/workflows/` | CI sécurité (quotidienne), build/release `.pkg`, déploiement GitHub Pages |
-| `docs/` | Documentation technique (build, certificats, FAQ, feuille de route) |
-| `site/` | Site statique GitHub Pages (accueil, téléchargement, compatibilité, checksums) |
+| `docs/` | Documentation technique trilingue (`docs/`, `docs/en/`, `docs/ar/`) : build, certificats, FAQ, feuille de route, publication |
+| `site/` | Site statique GitHub Pages trilingue FR / EN / AR (accueil, téléchargement, compatibilité, checksums) |
 
 ## Compatibilité
 

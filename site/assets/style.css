@@ -132,6 +132,45 @@ th { color: var(--navy); background: #f0f5fc; }
 .checksum code { background: none; padding: 0; word-break: break-all; }
 .btn-copy { font-size: .82rem; padding: 6px 12px; border-radius: 8px; }
 
+/* Sélecteur de langue FR / EN / AR */
+.lang-switch {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 10px;
+  padding: 3px;
+}
+.lang-switch button {
+  background: transparent;
+  border: 0;
+  color: rgba(255,255,255,.85);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.lang-switch button:hover { color: #fff; background: rgba(255,255,255,.12); }
+.lang-switch button.active { background: #fff; color: var(--blue); }
+
+/* Arabe : direction RTL, police adaptée et commandes/hashes en LTR */
+[dir="rtl"] body {
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", "Arial", sans-serif;
+}
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+[dir="rtl"] .card ul, [dir="rtl"] .card ol { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .checksum { flex-direction: row-reverse; }
+[dir="rtl"] .status-bar > div { text-align: right; }
+[dir="ltr"] .lang-switch button[title="العربية"] { font-family: Tahoma, "Noto Sans Arabic", sans-serif; }
+code, pre { direction: ltr; unicode-bidi: isolate; }
+
+@media (max-width: 720px) {
+  .nav-wrap { flex-wrap: wrap; }
+  nav { order: 3; width: 100%; justify-content: center; }
+}
+
 footer {
   background: var(--navy); color: #c7d8f5; text-align: center; padding: 32px 24px; font-size: .9rem;
 }

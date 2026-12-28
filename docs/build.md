@@ -1,5 +1,7 @@
 # Guide de compilation — MacNavigato
 
+[🇫🇷 Français](build.md) · [🇬🇧 English](en/build.md) · [🇸🇦 العربية](ar/build.md)
+
 ## 1. Prérequis (hôte macOS impératif)
 
 | Élément | Recommandation | Pourquoi |

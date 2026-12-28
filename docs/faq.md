@@ -1,5 +1,7 @@
 # FAQ — MacNavigato
 
+[🇫🇷 Français](faq.md) · [🇬🇧 English](en/faq.md) · [🇸🇦 العربية](ar/faq.md)
+
 ### MacNavigato remplace-t-il Safari ?
 Non. Il corrige la validation TLS pour *ses propres* connexions. Safari continue
 d'utiliser le Keychain système figé de 10.11.6. Pour corriger aussi Safari, le script

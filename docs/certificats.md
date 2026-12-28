@@ -1,5 +1,7 @@
 # Architecture des certificats et de la sécurité TLS
 
+[🇫🇷 Français](certificats.md) · [🇬🇧 English](en/certificates.md) · [🇸🇦 العربية](ar/certificates.md)
+
 ## Le problème sur macOS 10.11.6
 
 Le magasin de racines d'El Capitan est figé depuis 2015 (dernière mise à jour majeure

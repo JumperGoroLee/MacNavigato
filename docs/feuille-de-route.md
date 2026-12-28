@@ -1,5 +1,7 @@
 # Feuille de route — MacNavigato
 
+[🇫🇷 Français](feuille-de-route.md) · [🇬🇧 English](en/roadmap.md) · [🇸🇦 العربية](ar/roadmap.md)
+
 ## v0.1.0 — Fondation (terminée)
 - [x] Identité et structure du dépôt
 - [x] Générateur/vérificateur de données de sécurité (Chrome Root Store v46 + CT v105.2)
