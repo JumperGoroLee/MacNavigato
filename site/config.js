@@ -1,7 +1,7 @@
 // Configuration du site GitHub Pages MacNavigato.
 // À adapter avec votre pseudo GitHub avant publication (voir docs/publier.md).
 window.MACNAVIGATO_CONFIG = {
-  owner: "jumperGoroLee",
+  owner: "JumperGoroLee",
   repo: "MacNavigato",
   product: "MacNavigato",
   tagline: "Le navigateur Chromium des Macs legacy, avec certificats à jour",
