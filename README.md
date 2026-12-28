@@ -1,4 +1,4 @@
-
+<html>
     <img class="logo" src="assets/icon.svg" alt="Icône MacNavigato">
     <h1>MacNavigato</h1>
     <p class="lead" data-i18n-html="hero_lead">A Chromium-based browser for Macs the system left behind: <strong>macOS 10.11.6 El Capitan and earlier</strong>, with genuinely up-to-date security certificates.</p>
@@ -14,7 +14,8 @@
       <a class="btn btn-secondary" href="download.html" data-i18n="hero_compat">Check compatibility</a>
     </div>
     <p id="release-note" class="release-note" data-i18n="release_loading">Unable to reach the GitHub API: check the Releases page directly.</p>
-  
+</html>
+    
 
 # MacNavigato
 
