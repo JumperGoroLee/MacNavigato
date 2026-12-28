@@ -43,7 +43,7 @@ Puis `git add site/config.js && git commit -m "Config site" && git push`.
 1. GitHub → dépôt **MacNavigato** → **Settings** → **Pages**.
 2. **Build and deployment** → **Source : GitHub Actions**.
 3. Le workflow `.github/workflows/pages.yml` se déclenche automatiquement à chaque push sur `main`.
-4. URL finale : **https://<VOTRE_PSEUDO>.github.io/MacNavigato/**.
+4. URL finale : **https://JumperGoroLee.github.io/MacNavigato/**.
 5. (Optionnel) Settings → **General** → **Features** → cocher « Projects » pour pouvoir
    ajouter le lien du site/la carte du dépôt dans vos GitHub Projects.
 

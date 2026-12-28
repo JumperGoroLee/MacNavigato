@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remplace le pseudo GitHub par défaut (JumperGoroLee) dans tout le dépôt.
+"""Remplace le pseudo GitHub du modèle (JumperGoroLee) dans tout le dépôt.
 
 Usage : python scripts/set_owner.py <votre-pseudo-github>
 """

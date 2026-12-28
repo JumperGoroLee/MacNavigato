@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const cfg = window.MACNAVIGATO_CONFIG || {};
-  const owner = cfg.owner || "molo2004";
+  const owner = cfg.owner || "JumperGoroLee";
   const repo = cfg.repo || "MacNavigato";
   const apiLatest = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
   const releasesUrl = `https://github.com/${owner}/${repo}/releases`;

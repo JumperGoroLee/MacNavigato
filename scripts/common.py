@@ -27,7 +27,7 @@ HSTS_PRELOAD_URL = (
 )
 MOZILLA_CA_BUNDLE_URL = "https://curl.se/ca/cacert.pem"
 
-USER_AGENT = "MacNavigato-SecurityData/0.1 (+https://github.com/molo2004/MacNavigato)"
+USER_AGENT = "MacNavigato-SecurityData/0.1 (+https://github.com/JumperGoroLee/MacNavigato)"
 PEM_BLOCK_RE = re.compile(
     r"-----BEGIN CERTIFICATE-----\s*(.*?)\s*-----END CERTIFICATE-----",
     re.DOTALL,

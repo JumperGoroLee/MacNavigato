@@ -19,7 +19,7 @@ Chromium a officiellement abandonné 10.11/10.12 à partir de **M104**. MacNavig
 
 ## Téléchargement
 
-👉 **https://molo2004.github.io/MacNavigato/** (ou le site configuré dans `site/config.js`)
+👉 **https://JumperGoroLee.github.io/MacNavigato/** (ou le site configuré dans `site/config.js`)
 
 Le site GitHub Pages récupère automatiquement le dernier `.pkg` depuis **GitHub Releases**, affiche sa somme SHA-256 et propose un test de compatibilité avec votre version de macOS.
 
