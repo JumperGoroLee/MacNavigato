@@ -1,6 +1,6 @@
 # MacNavigato
 
-[🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md) · [🇸🇦 العربية](README.ar.md)
+[🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md) · [🇸🇦 العربية](README.ar.md)
 
 > MacNavigato is a Chromium-based browser shipped as a signed `.pkg` for macOS 10.11.6 El Capitan and earlier.
 > It bundles the Chrome Root Store and Certificate Transparency log list, verified and refreshed through signed updates, replacing the frozen system trust store while preserving user and enterprise Keychain certificates.
@@ -24,7 +24,7 @@ Chromium officially dropped 10.11/10.12 support in **M104**. MacNavigato therefo
 
 👉 **https://JumperGoroLee.github.io/MacNavigato/** (or the site configured in `site/config.js`)
 
-The GitHub Pages site automatically fetches the latest `.pkg` from **GitHub Releases**, displays its SHA-256 checksum, runs a macOS compatibility check, and switches between **FR / EN / عربي** (RTL).
+The GitHub Pages site automatically fetches the latest `.pkg` from **GitHub Releases**, displays its SHA-256 checksum, runs a macOS compatibility check, and switches between **FR / EN / NL / عربي** (RTL).
 
 To publish a release: `python scripts/make_release.py --pkg dist/MacNavigato-1.0.0.pkg --tag v1.0.0` then `gh release create ...` (or the `.github/workflows/build-release.yml` workflow).
 
@@ -52,15 +52,15 @@ python -m unittest discover -s tests -v
 
 | Directory | Purpose |
 |---|---|
-| `branding/` | MacNavigato identity: `config.gni`, `Info.plist`, entitlements, SVG icon + `.icns` generator, trilingual installer screens |
+| `branding/` | MacNavigato identity: `config.gni`, `Info.plist`, entitlements, SVG icon + `.icns` generator, 4-language installer screens |
 | `scripts/` | Bootstrap, GN/Ninja build, security data generation, signing, `.pkg` packaging, release |
 | `patches/` | Chromium integration patches (macOS verifier, Chrome Root Store backport) |
 | `src/updater/` | C++ reference implementation: anchor loading + BoringSSL signature verification |
 | `data/security/` | **Real data**: `roots.pem`, `roots.json`, `ct_log_list.json`, signed `manifest.json` |
 | `tests/` | Python unit tests + `badssl.com` validation matrix |
 | `.github/workflows/` | Daily security CI, `.pkg` build/release, GitHub Pages deployment |
-| `docs/` | Trilingual technical docs (`docs/`, `docs/en/`, `docs/ar/`): build, certificates, FAQ, roadmap, publishing |
-| `site/` | Trilingual FR / EN / AR GitHub Pages site (home, download, compatibility, checksums) |
+| `docs/` | 4-language technical docs (`docs/`, `docs/en/`, `docs/nl/`, `docs/ar/`): build, certificates, FAQ, roadmap, publishing |
+| `site/` | FR / EN / NL / AR GitHub Pages site (home, download, compatibility, checksums) |
 
 ## Compatibility
 

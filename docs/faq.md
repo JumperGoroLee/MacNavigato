@@ -1,6 +1,6 @@
 # FAQ — MacNavigato
 
-[🇫🇷 Français](faq.md) · [🇬🇧 English](en/faq.md) · [🇸🇦 العربية](ar/faq.md)
+[🇫🇷 Français](faq.md) · [🇬🇧 English](en/faq.md) · [🇳🇱 Nederlands](nl/faq.md) · [🇸🇦 العربية](ar/faq.md)
 
 ### MacNavigato remplace-t-il Safari ?
 Non. Il corrige la validation TLS pour *ses propres* connexions. Safari continue

@@ -1,6 +1,6 @@
 # FAQ — MacNavigato
 
-[🇫🇷 Français](../faq.md) · [🇬🇧 English](faq.md) · [🇸🇦 العربية](../ar/faq.md)
+[🇫🇷 Français](../faq.md) · [🇬🇧 English](../en/faq.md) · [🇳🇱 Nederlands](../nl/faq.md) · [🇸🇦 العربية](../ar/faq.md)
 
 ### Does MacNavigato replace Safari?
 No. It fixes TLS validation for *its own* connections. Safari keeps using 10.11.6's frozen system Keychain. To fix Safari too, the optional `sudo ./scripts/install_roots_10_11.sh` installs recent roots into the system Keychain (with backup and `--uninstall` to revert).

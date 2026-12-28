@@ -1,6 +1,6 @@
 # Feuille de route — MacNavigato
 
-[🇫🇷 Français](feuille-de-route.md) · [🇬🇧 English](en/roadmap.md) · [🇸🇦 العربية](ar/roadmap.md)
+[🇫🇷 Français](feuille-de-route.md) · [🇬🇧 English](en/roadmap.md) · [🇳🇱 Nederlands](nl/roadmap.md) · [🇸🇦 العربية](ar/roadmap.md)
 
 ## v0.1.0 — Fondation (terminée)
 - [x] Identité et structure du dépôt
@@ -9,7 +9,7 @@
 - [x] Patch d'injection d'ancres + guide de backport Chrome Certificate Verifier
 - [x] Scripts bootstrap / build / package / verify / make_release
 - [x] CI sécurité quotidienne, build/release et GitHub Pages
-- [x] Site statique de téléchargement + tests unitaires
+- [x] Site statique de téléchargement FR / EN / NL / AR + tests unitaires
 
 ## v0.2.0 — Première release binaire (nécessite hôte macOS)
 - [ ] Compilation sur VM macOS 11 + Xcode 12.4 via `blueboxd/chromium-legacy`

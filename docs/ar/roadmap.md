@@ -1,6 +1,6 @@
 # خارطة الطريق — MacNavigato
 
-[🇫🇷 Français](../feuille-de-route.md) · [🇬🇧 English](../en/roadmap.md) · [🇸🇦 العربية](roadmap.md)
+[🇫🇷 Français](../feuille-de-route.md) · [🇬🇧 English](../en/roadmap.md) · [🇳🇱 Nederlands](../nl/roadmap.md) · [🇸🇦 العربية](../ar/roadmap.md)
 
 ## v0.1.0 — الأساس (مكتمل)
 - [x] هوية المشروع وبنية المستودع
@@ -9,7 +9,7 @@
 - [x] رقعة حقن الجذور + دليل نقل Chrome Certificate Verifier
 - [x] سكربتات bootstrap / build / package / verify / make_release
 - [x] فحص أمان يومي، بناء/إصدار `.pkg` ونشر GitHub Pages
-- [x] موقع تنزيل ثابت بثلاث لغات FR / EN / AR + اختبارات وحدة
+- [x] موقع تنزيل ثابت بأربع لغات FR / EN / NL / AR + اختبارات وحدة
 
 ## v0.2.0 — أول إصدار ثنائي (يتطلب جهاز macOS)
 - [ ] البناء على آلة macOS 11 افتراضية + Xcode 12.4 عبر `blueboxd/chromium-legacy`

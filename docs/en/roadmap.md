@@ -1,6 +1,6 @@
 # Roadmap — MacNavigato
 
-[🇫🇷 Français](../feuille-de-route.md) · [🇬🇧 English](roadmap.md) · [🇸🇦 العربية](../ar/roadmap.md)
+[🇫🇷 Français](../feuille-de-route.md) · [🇬🇧 English](../en/roadmap.md) · [🇳🇱 Nederlands](../nl/roadmap.md) · [🇸🇦 العربية](../ar/roadmap.md)
 
 ## v0.1.0 — Foundation (complete)
 - [x] Project identity and repository structure
@@ -9,7 +9,7 @@
 - [x] Anchor injection patch + Chrome Certificate Verifier backport guide
 - [x] bootstrap / build / package / verify / make_release scripts
 - [x] Daily security CI, build/release and GitHub Pages deployment
-- [x] Trilingual FR / EN / AR static download site + unit tests
+- [x] FR / EN / NL / AR static download site + unit tests
 
 ## v0.2.0 — First binary release (requires a macOS host)
 - [ ] Build on a macOS 11 VM + Xcode 12.4 via `blueboxd/chromium-legacy`

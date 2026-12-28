@@ -1,6 +1,6 @@
 # دليل البناء — MacNavigato
 
-[🇫🇷 Français](../build.md) · [🇬🇧 English](../en/build.md) · [🇸🇦 العربية](build.md)
+[🇫🇷 Français](../build.md) · [🇬🇧 English](../en/build.md) · [🇳🇱 Nederlands](../nl/bouwen.md) · [🇸🇦 العربية](../ar/build.md)
 
 ## 1. المتطلبات (جهاز macOS إلزامي)
 

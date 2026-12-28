@@ -13,6 +13,7 @@ h1{color:#17458e;font-size:22px}code{background:#eef3fa;padding:2px 5px;border-r
 <div class="lang" role="group" aria-label="Language">
   <button type="button" data-lang="fr">Français</button>
   <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="nl">Nederlands</button>
   <button type="button" data-lang="ar">العربية</button>
 </div>
 
@@ -42,6 +43,19 @@ with an up-to-date root certificate store independent of your system trust setti
 optional script is provided in the repository (<code>scripts/install_roots_10_11.sh</code>).</p>
 </div>
 
+<div data-block="nl">
+<h1>Welkom bij MacNavigato</h1>
+<p>Een op Chromium gebaseerde browser voor <strong>macOS 10.11.6 El Capitan en ouder</strong>,
+met een actuele rootcertificaatopslag onafhankelijk van uw systeeminstellingen.</p>
+<ul>
+  <li>Moderne TLS-validatie via BoringSSL (TLS 1.2/1.3, Certificate Transparency, CRLSet).</li>
+  <li>Recente roots meegeleverd (Chrome Root Store), bijgewerkt via ondertekende pakketten.</li>
+  <li>Certificaten in uw Sleutelhanger (bedrijf / mTLS) blijven ondersteund.</li>
+</ul>
+<p>Deze installatie wijzigt geen systeemvertrouwensinstellingen. Om ook Safari te herstellen is een
+optioneel script beschikbaar in de repository (<code>scripts/install_roots_10_11.sh</code>).</p>
+</div>
+
 <div data-block="ar" dir="rtl">
 <h1>مرحباً بك في MacNavigato</h1>
 <p>متصفح مبني على Chromium مصمّم لـ <strong>macOS 10.11.6 El Capitan وما دونها</strong>،
@@ -57,7 +71,7 @@ optional script is provided in the repository (<code>scripts/install_roots_10_11
 
 <script>
 (function(){
-  var dict = {fr:'fr',en:'en',ar:'ar'};
+  var dict = {fr:'fr',en:'en',nl:'nl',ar:'ar'};
   var lang = 'fr';
   try { var n = (navigator.language||'fr').slice(0,2); if (dict[n]) lang = n; } catch(e){}
   function set(l){

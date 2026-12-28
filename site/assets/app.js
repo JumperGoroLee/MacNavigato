@@ -28,7 +28,7 @@
 
   function fmtSize(bytes) {
     if (!bytes) return "—";
-    const units = ["octets", "Ko", "Mo", "Go"];
+    const units = lang === "nl" ? ["bytes", "KB", "MB", "GB"] : ["octets", "Ko", "Mo", "Go"];
     let i = 0, v = bytes;
     while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
     return `${v.toFixed(i ? 1 : 0)} ${units[i]}`;
@@ -42,6 +42,7 @@
   const DOC_PATHS = {
     fr: { certificates: "docs/certificats.md", build: "docs/build.md", faq: "docs/faq.md", roadmap: "docs/feuille-de-route.md" },
     en: { certificates: "docs/en/certificates.md", build: "docs/en/build.md", faq: "docs/en/faq.md", roadmap: "docs/en/roadmap.md" },
+    nl: { certificates: "docs/nl/certificaten.md", build: "docs/nl/bouwen.md", faq: "docs/nl/faq.md", roadmap: "docs/nl/roadmap.md" },
     ar: { certificates: "docs/ar/certificates.md", build: "docs/ar/build.md", faq: "docs/ar/faq.md", roadmap: "docs/ar/roadmap.md" }
   };
 

@@ -1,6 +1,6 @@
 # MacNavigato
 
-[🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md) · [🇸🇦 العربية](README.ar.md)
+[🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md) · [🇸🇦 العربية](README.ar.md)
 
 > MacNavigato متصفح مبني على Chromium يُوزَّع كملف `.pkg` موقّع لنظام macOS 10.11.6 El Capitan وما دونها.
 > يضمّن Chrome Root Store وقائمة سجلات Certificate Transparency، يتم التحقق منها وتحديثها عبر تحديثات موقّعة، ليحلّ محلّ مخزن الجذور المجمد في النظام مع الحفاظ على شهادات Keychain الخاصة بالمستخدم والشركات.
@@ -24,7 +24,7 @@
 
 👉 **https://JumperGoroLee.github.io/MacNavigato/** (أو الموقع المضبوط في `site/config.js`)
 
-يجلب موقع GitHub Pages أحدث ملف `.pkg` تلقائياً من **GitHub Releases**، ويعرض بصمة SHA-256، ويتحقق من توافق إصدار macOS، ويدعم التبديل بين **FR / EN / عربي** (من اليمين إلى اليسار).
+يجلب موقع GitHub Pages أحدث ملف `.pkg` تلقائياً من **GitHub Releases**، ويعرض بصمة SHA-256، ويتحقق من توافق إصدار macOS، ويدعم التبديل بين **FR / EN / NL / عربي** (من اليمين إلى اليسار).
 
 لنشر إصدار: `python scripts/make_release.py --pkg dist/MacNavigato-1.0.0.pkg --tag v1.0.0` ثم `gh release create ...` (أو عبر سير العمل `.github/workflows/build-release.yml`).
 
@@ -52,15 +52,15 @@ python -m unittest discover -s tests -v
 
 | المجلد | الدور |
 |---|---|
-| `branding/` | هوية MacNavigato: `config.gni`، `Info.plist`، الصلاحيات، أيقونة SVG + مولّد `.icns`، شاشات تثبيت بثلاث لغات |
+| `branding/` | هوية MacNavigato: `config.gni`، `Info.plist`، الصلاحيات، أيقونة SVG + مولّد `.icns`، شاشات تثبيت بأربع لغات |
 | `scripts/` | التجهيز، البناء بـ GN/Ninja، توليد بيانات الأمان، التوقيع، تغليف `.pkg`، الإصدارات |
 | `patches/` | رقع دمج Chromium (مُتحقِّق macOS، نقل Chrome Root Store) |
 | `src/updater/` | تنفيذ مرجعي بلغة C++: تحميل الجذور + التحقق من التوقيع عبر BoringSSL |
 | `data/security/` | **بيانات حقيقية**: `roots.pem`، `roots.json`، `ct_log_list.json`، `manifest.json` موقّع |
 | `tests/` | اختبارات Python و matrice تحقق `badssl.com` |
 | `.github/workflows/` | فحص أمان يومي، بناء/نشر `.pkg`، نشر GitHub Pages |
-| `docs/` | توثيق تقني بثلاث لغات (`docs/`، `docs/en/`، `docs/ar/`): البناء، الشهادات، الأسئلة الشائعة، خارطة الطريق، النشر |
-| `site/` | موقع GitHub Pages بثلاث لغات FR / EN / AR (الرئيسية، التنزيل، التوافق، البصمات) |
+| `docs/` | توثيق تقني بأربع لغات (`docs/`، `docs/en/`، `docs/nl/`، `docs/ar/`): البناء، الشهادات، الأسئلة الشائعة، خارطة الطريق، النشر |
+| `site/` | موقع GitHub Pages بأربع لغات FR / EN / NL / AR (الرئيسية، التنزيل، التوافق، البصمات) |
 
 ## التوافق
 

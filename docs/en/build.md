@@ -1,6 +1,6 @@
 # Build guide — MacNavigato
 
-[🇫🇷 Français](../build.md) · [🇬🇧 English](build.md) · [🇸🇦 العربية](../ar/build.md)
+[🇫🇷 Français](../build.md) · [🇬🇧 English](../en/build.md) · [🇳🇱 Nederlands](../nl/bouwen.md) · [🇸🇦 العربية](../ar/build.md)
 
 ## 1. Prerequisites (macOS host mandatory)
 

@@ -1,6 +1,6 @@
 # الأسئلة الشائعة — MacNavigato
 
-[🇫🇷 Français](../faq.md) · [🇬🇧 English](../en/faq.md) · [🇸🇦 العربية](faq.md)
+[🇫🇷 Français](../faq.md) · [🇬🇧 English](../en/faq.md) · [🇳🇱 Nederlands](../nl/faq.md) · [🇸🇦 العربية](../ar/faq.md)
 
 ### هل يستبدل MacNavigato Safari؟
 لا. يُصلح التحقق من TLS لاتصالاته *وحده*. تستمر Safari في استخدام Keychain النظام المجمد في 10.11.6. لإصلاح Safari أيضاً، يوفّر السكربت الاختياري `sudo ./scripts/install_roots_10_11.sh` تثبيت الجذور الحديثة في Keychain النظام (مع نسخة احتياطية و`--uninstall` للتراجع).

@@ -1,6 +1,6 @@
 # بنية الشهادات وأمان TLS — MacNavigato
 
-[🇫🇷 Français](../certificats.md) · [🇬🇧 English](../en/certificates.md) · [🇸🇦 العربية](certificates.md)
+[🇫🇷 Français](../certificats.md) · [🇬🇧 English](../en/certificates.md) · [🇳🇱 Nederlands](../nl/certificaten.md) · [🇸🇦 العربية](../ar/certificates.md)
 
 ## المشكلة على macOS 10.11.6
 

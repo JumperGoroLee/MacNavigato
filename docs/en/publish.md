@@ -1,6 +1,6 @@
 # Publish MacNavigato on GitHub + enable GitHub Pages
 
-[🇫🇷 Français](../publier.md) · [🇬🇧 English](publish.md) · [🇸🇦 العربية](../ar/publish.md)
+[🇫🇷 Français](../publier.md) · [🇬🇧 English](../en/publish.md) · [🇳🇱 Nederlands](../nl/publiceren.md) · [🇸🇦 العربية](../ar/publish.md)
 
 ## 1. Create the repository and push this project
 

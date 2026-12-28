@@ -12,6 +12,7 @@ h1{color:#17458e;font-size:22px}code{background:#eef3fa;padding:2px 5px;border-r
 <div class="lang" role="group" aria-label="Language">
   <button type="button" data-lang="fr">Français</button>
   <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="nl">Nederlands</button>
   <button type="button" data-lang="ar">العربية</button>
 </div>
 
@@ -31,6 +32,14 @@ bundled root store and verifies its signature.</p>
 security data revision on the project's official website.</p>
 </div>
 
+<div data-block="nl">
+<h1>MacNavigato is geïnstalleerd</h1>
+<p>Open <strong>/Applications/MacNavigato.app</strong>. Bij de eerste start laadt de browser de
+meegeleverde rootopslag en verifieert de handtekening.</p>
+<p>Bij een certificaatfout raadpleegt u <code>chrome://net-internals/#events</code> en de revisie
+van de beveiligingsgegevens op de officiële projectwebsite.</p>
+</div>
+
 <div data-block="ar" dir="rtl">
 <h1>تم تثبيت MacNavigato</h1>
 <p>افتح <strong>/Applications/MacNavigato.app</strong>. عند التشغيل الأول، يحمّل المتصفح
@@ -41,7 +50,7 @@ security data revision on the project's official website.</p>
 
 <script>
 (function(){
-  var dict = {fr:'fr',en:'en',ar:'ar'};
+  var dict = {fr:'fr',en:'en',nl:'nl',ar:'ar'};
   var lang = 'fr';
   try { var n = (navigator.language||'fr').slice(0,2); if (dict[n]) lang = n; } catch(e){}
   function set(l){

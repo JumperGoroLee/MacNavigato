@@ -1,6 +1,6 @@
 # Certificate & TLS security architecture — MacNavigato
 
-[🇫🇷 Français](../certificats.md) · [🇬🇧 English](certificates.md) · [🇸🇦 العربية](../ar/certificates.md)
+[🇫🇷 Français](../certificats.md) · [🇬🇧 English](../en/certificates.md) · [🇳🇱 Nederlands](../nl/certificaten.md) · [🇸🇦 العربية](../ar/certificates.md)
 
 ## The problem on macOS 10.11.6
 
