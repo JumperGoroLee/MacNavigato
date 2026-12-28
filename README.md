@@ -1,3 +1,21 @@
+
+    <img class="logo" src="assets/icon.svg" alt="Icône MacNavigato">
+    <h1>MacNavigato</h1>
+    <p class="lead" data-i18n-html="hero_lead">A Chromium-based browser for Macs the system left behind: <strong>macOS 10.11.6 El Capitan and earlier</strong>, with genuinely up-to-date security certificates.</p>
+    <div class="pill-row">
+      <span class="pill gold" data-i18n="pill_primary">macOS 10.11.6 · 10.10 · 10.9</span>
+      <span class="pill" data-i18n="pill_arch">x86_64</span>
+      <span class="pill" data-i18n="pill_pkg">Signed .pkg installer</span>
+      <span class="pill" data-i18n="pill_roots">Chrome Root Store</span>
+      <span class="pill" data-i18n="pill_tls">TLS 1.3 / CT / CRLSet</span>
+    </div>
+    <div class="hero-actions">
+      <a id="hero-download" class="btn btn-primary" href="https://github.com/JumperGoroLee/MacNavigato/releases" data-i18n="hero_download">View GitHub Releases</a>
+      <a class="btn btn-secondary" href="download.html" data-i18n="hero_compat">Check compatibility</a>
+    </div>
+    <p id="release-note" class="release-note" data-i18n="release_loading">Unable to reach the GitHub API: check the Releases page directly.</p>
+  
+
 # MacNavigato
 
 [🇫🇷 Français](README.md) · [🇬🇧 English](README.en.md) · [🇳🇱 Nederlands](README.nl.md) · [🇸🇦 العربية](README.ar.md)
