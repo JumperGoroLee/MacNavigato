@@ -74,8 +74,15 @@ jobs:
           security import "$RUNNER_TEMP/app.p12" -k "$RUNNER_TEMP/build.keychain" -P "$APP_P12_PASS" -T /usr/bin/codesign
           security import "$RUNNER_TEMP/installer.p12" -k "$RUNNER_TEMP/build.keychain" -P "$INSTALLER_P12_PASS" -T /usr/bin/productsign
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASS" "$RUNNER_TEMP/build.keychain"
-          echo "MACNAVIGATO_APP_IDENTITY=Developer ID Application: VOTRE NOM (TEAMID)" >> "$GITHUB_ENV"
-          echo "MACNAVIGATO_INSTALLER_IDENTITY=Developer ID Installer: VOTRE NOM (TEAMID)" >> "$GITHUB_ENV"
+          # Détecter automatiquement les identités importées (aucun nom codé en dur)
+          APP_ID=$(security find-identity -v -p codesigning "$RUNNER_TEMP/build.keychain" \
+            | grep "Developer ID Application:" | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          INSTALLER_ID=$(security find-identity -v -p basic "$RUNNER_TEMP/build.keychain" \
+            | grep "Developer ID Installer:" | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          test -n "$APP_ID" || { echo "Aucune identité Developer ID Application trouvée"; exit 1; }
+          test -n "$INSTALLER_ID" || { echo "Aucune identité Developer ID Installer trouvée"; exit 1; }
+          echo "MACNAVIGATO_APP_IDENTITY=$APP_ID" >> "$GITHUB_ENV"
+          echo "MACNAVIGATO_INSTALLER_IDENTITY=$INSTALLER_ID" >> "$GITHUB_ENV"
 
       - name: Bootstrap / Build / Package / Verify
         run: |

@@ -67,8 +67,8 @@ GitHub → Settings → **Secrets and variables → Actions → New repository s
 | Secret | Valeur |
 |---|---|
 | `MACNAVIGATO_UPDATE_SIGNING_KEY` | Chemin ou contenu PEM de la clé privée Ed25519 (le workflow l'écrit dans un fichier temporaire) |
-| `MACNAVIGATO_DEVELOPER_ID_INSTALLER` | Certificat `Developer ID Installer` (base64 du `.p12`) + mot de passe |
-| `MACNAVIGATO_DEVELOPER_ID_APPLICATION` | Certificat `Developer ID Application` (base64 du `.p12`) + mot de passe |
+| `MACNAVIGATO_APP_P12` / `MACNAVIGATO_APP_P12_PASSWORD` | Certificat `Developer ID Application` (base64 du `.p12`) + mot de passe |
+| `MACNAVIGATO_INSTALLER_P12` / `MACNAVIGATO_INSTALLER_P12_PASSWORD` | Certificat `Developer ID Installer` (base64 du `.p12`) + mot de passe |
 
 ## 5. Runner macOS legacy pour la release
 
