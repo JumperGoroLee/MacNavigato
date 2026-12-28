@@ -1,5 +1,8 @@
 # MacNavigato
 
+> MacNavigato is a Chromium-based browser shipped as a signed .pkg for macOS 10.11.6 El Capitan and earlier.
+> It bundles the Chrome Root Store and Certificate Transparency log list, verified and refreshed through signed updates, replacing the frozen system trust store while preserving user and enterprise Keychain certificates.
+
 **Un navigateur basé sur Chromium, packagé en `.pkg`, conçu pour macOS 10.11.6 El Capitan et inférieurs (10.10 Yosemite, 10.9 Mavericks), avec un magasin de certificats de confiance mis à jour indépendamment du Keychain système figé.**
 
 > ⚠️ **État du projet** : ce dépôt contient l'ensemble du code source applicatif, des scripts de build et d'empaquetage, des correctifs d'intégration Chromium, un jeu de données de sécurité **réel et vérifié** (Chrome Root Store + liste CT), un mécanisme de mise à jour signé, la CI GitHub Actions et le site **GitHub Pages**. Le binaire `.pkg` doit être compilé sur un hôte macOS disposant d'un checkout Chromium et d'un certificat `Developer ID Installer` : le code source de Chromium (~30 Go) et la signature privée ne sont volontairement pas versionnés.
