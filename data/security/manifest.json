@@ -1,7 +1,7 @@
 {
   "product": "MacNavigato",
   "schema_version": 1,
-  "generated_at": "2026-12-27T21:57:35Z",
+  "generated_at": "2027-01-02T11:32:27Z",
   "root_count": 95,
   "sources": {
     "chrome_root_store": {
@@ -11,25 +11,25 @@
       "mode": "chrome_root_store"
     },
     "ct_log_list": {
-      "version": "105.2",
-      "timestamp": "2026-12-27T13:35:13Z",
-      "sha256": "063299d21e24dcdfe2eae02c04acf59e547388b2aa1eb127e6806a4f123f3598"
+      "version": "105.8",
+      "timestamp": "2027-01-01T13:38:33Z",
+      "sha256": "82fd659f09f092ddf13a257be0327720da16b67e4adf6881aca2fec81ae6f83c"
     }
   },
   "files": {
     "roots.pem": {
-      "sha256": "46643d0342b313a45d2f033d08e0cebc55f051a5f853fbb2d2d51903822c91d4",
-      "size": 152973
+      "sha256": "f3feacf9142fd7966dbbe6c1cdf7a94871f406796b6d6dcb7a460b73356327b2",
+      "size": 150529
     },
     "roots.json": {
-      "sha256": "3157197f75be36392bad5eaf1b4c4cf0527d587ce1edf1dbd339ffb283931909",
-      "size": 31298
+      "sha256": "5985822786ae711e4b2b4480f17ae4df97f0f34e8bb2f6273f9d47b155027ab1",
+      "size": 30425
     },
     "ct_log_list.json": {
-      "sha256": "063299d21e24dcdfe2eae02c04acf59e547388b2aa1eb127e6806a4f123f3598",
+      "sha256": "82fd659f09f092ddf13a257be0327720da16b67e4adf6881aca2fec81ae6f83c",
       "size": 68212
     }
   },
-  "canonical_payload_sha256": "70e61ee00ad0da97511941ef64577ee82326c40fb05e6c9c52639bfc6c70bbca",
-  "signature": "ZzZUmOOzeLhyR0jdjvVq3jgjQun/HfbAmA2Nti6dT/4NrhwV0G4ChddoJPX0adkgt714H1ZhTa3zu5bAMoBACQ=="
+  "canonical_payload_sha256": "35b039bdf34ee6b5afdeea81d541aad71bf6f6ceec189da72f45cb95e77e99d8",
+  "signature": "WjuDMrZDXoBhHo0PoXIZhiTX6HmH3sa7JchqVsErs+5T/dW0vKTyIWjApuuWdLEZa8vVaRa0ewnKTMsvw0eWCg=="
 }
